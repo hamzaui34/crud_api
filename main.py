@@ -1,9 +1,13 @@
-from fastapi import FastAPI
-from pydantic import BaseModel
+from fastapi import Depends, FastAPI, HTTPException
+from sqlalchemy.orm import Session
+
+from app import crud
+from app.database import Base, engine, get_db
+from app.schemas import TaskCreate, TaskUpdate
+
+Base.metadata.create_all(bind=engine)
 
 app= FastAPI()
-class TaskCreate(BaseModel):
-    title: str
 
 tasks=[
     {
@@ -22,46 +26,46 @@ tasks=[
 def home():
     return {"message": "my first assignment of crud api:" }
 @app.get("/tasks")
-def get_tasks():
-    return tasks
-@app.get("/tasks/{id}")
-def get_task(id: int):
-    for task in tasks:
-        if task["id"]==id:
-            return task
+def get_tasks(db: Session = Depends(get_db)):
+    return crud.get_tasks(db)
+
+@app.get("/tasks/{task_id}")
+def get_task(task_id: int, db:Session= Depends(get_db)):
+    task = crud.get_task(db, task_id)
+    if task is None:
+        raise HTTPException(status_code=404, detail = "task not found")
+    return task
+    
         
-    return {"message": "task not found"}
+
+
 @app.post("/tasks")
-def create_task(task: TaskCreate):
+def create_task(task: TaskCreate, db: Session = Depends(get_db)):
+    return crud.create_task(db, task)
 
-    new_task = {
-        "id": len(tasks) + 1,
-        "title": task.title,
-        "completed": False
-    }
+
+@app.put("/tasks/{task_id}")
+def update_task(
+     task_id: int,
+    update: TaskUpdate,
+    db:Session = Depends(get_db)
+    ):
+    task = crud.update_task(db,task_id, update.completed)
     
-    tasks.append(new_task)
-    return new_task
+    if task is None:
+        raise HTTPException(status_code=404, detail="task not found")
+    return task
+   
 
-class TaskUpdate(BaseModel):
-    completed: bool
-@app.put("/tasks/{id}")
-def update_task(id: int, update: TaskUpdate):
+@app.delete("/tasks/{task_id}")
+def delete_task(task_id:int, db:Session=Depends(get_db)):
+    task = crud.delete_task(db, task_id)
     
-    for task in tasks:
-        if task["id"]==id:
-            task["completed"]=update.completed
-            return task
-        
-    return {"message": "task not found"}   
+    if task is None:
+        raise HTTPException(status_code=404, detail="task not found")
+    
 
-@app.delete("/tasks/{id}")
-def delete_task(id: int):
-    for task in tasks:
-        if task["id"]==id:
-            tasks.remove(task)
-            return{"message": "task deleted succesfully:"}
         
-    return {"message": "task not found:"}     
+    return {"message": "task deleted successfully"}     
 
    
