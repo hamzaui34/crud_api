@@ -9,18 +9,7 @@ Base.metadata.create_all(bind=engine)
 
 app= FastAPI()
 
-tasks=[
-    {
-        "id": 1,
-        "title": "learn fastapi",
-        "completed": False
-    },
-    {
-        "id": 2,
-        "title": "learn crudapi",
-        "completed": False
-    }
-]
+
 
 @app.get("/")
 def home():
