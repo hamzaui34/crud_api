@@ -1,7 +1,9 @@
 from sqlalchemy.orm import Session
 
-from .models import Task
-from .schemas import TaskCreate
+from app.auth import hash_password
+
+from .models import Task, User
+from .schemas import TaskCreate, UserCreate
 
 
 def create_task(db: Session, task: TaskCreate):
@@ -44,3 +46,27 @@ def delete_task(db:Session, task_id: int):
     db.delete(task)
     db.commit()
     return {"message": "task deleted succesfully"}
+
+def user_create(db:Session, user: UserCreate):
+    existing_user= db.query(User) .filter(User.email==user.email) .first()
+    
+    if existing_user:
+        return None
+    
+    print("Password received:", user.password)
+    print("Type:", type(user.password))
+    print("Length:", len(user.password))
+    
+    hashed= hash_password(user.password)
+    
+    new_user= User(
+        email = user.email,
+        hashed_password= hashed
+    )
+    
+    db.add(new_user)
+    db.commit()
+    db.refresh(new_user)
+    return new_user
+  
+    

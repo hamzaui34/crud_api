@@ -6,3 +6,7 @@ class TaskCreate(BaseModel):
     
 class TaskUpdate(BaseModel):
     completed : bool    
+    
+class UserCreate(BaseModel):
+    email : str
+    password : str    

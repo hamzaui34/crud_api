@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from app import crud
 from app.database import Base, engine, get_db
-from app.schemas import TaskCreate, TaskUpdate
+from app.schemas import TaskCreate, TaskUpdate, UserCreate
 
 Base.metadata.create_all(bind=engine)
 
@@ -57,4 +57,12 @@ def delete_task(task_id:int, db:Session=Depends(get_db)):
         
     return {"message": "task deleted successfully"}     
 
-   
+@app.post("/register")
+def register(user:UserCreate, db:Session=Depends(get_db)):
+    new_user= crud.user_create(db, user)
+    
+    if new_user is None:
+        raise HTTPException(status_code=400, detail="Email already exist")
+    
+    return new_user
+       
