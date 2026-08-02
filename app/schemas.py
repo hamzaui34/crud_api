@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 
 
 class TaskCreate(BaseModel):
@@ -8,5 +8,9 @@ class TaskUpdate(BaseModel):
     completed : bool    
     
 class UserCreate(BaseModel):
-    email : str
+    email : EmailStr
     password : str    
+    
+class UserLogin(BaseModel):
+    email : str
+    password: str    

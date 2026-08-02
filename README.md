@@ -1,87 +1,81 @@
-# Task Manager API
+# 📌 Task Management API
 
-A RESTful Task Manager API built with **FastAPI**, **PostgreSQL**, **SQLAlchemy**, and **Docker**.
+A secure Task Management REST API built with **FastAPI**, **SQLAlchemy**, **SQLite**, and **JWT Authentication**.
 
-This project demonstrates complete CRUD (Create, Read, Update, Delete) operations while following a clean backend architecture using FastAPI.
-
----
-
-## Features
-
-- Create tasks
-- Retrieve all tasks
-- Retrieve a task by ID
-- Update task completion status
-- Delete tasks
-- PostgreSQL database persistence
-- Dockerized PostgreSQL
-- SQLAlchemy ORM
-- Pydantic request validation
-- Interactive Swagger API documentation
+This project allows users to register, log in, and manage their personal tasks securely.
 
 ---
 
-## Project Structure
+# 🚀 Features
 
-```
-tasks_api/
-│
-├── app/
-│   ├── crud.py
-│   ├── database.py
-│   ├── models.py
-│   └── schemas.py
-│
-├── .env.example
-├── .gitignore
-├── README.md
-├── requirements.txt
-├── main.py
-```
+- User Registration
+- User Login
+- Password Hashing (bcrypt)
+- JWT Authentication
+- OAuth2 Swagger Authorization
+- Create Tasks
+- View All Personal Tasks
+- View Single Task
+- Update Task
+- Delete Task
+- User Authorization (Users can only access their own tasks)
 
 ---
 
-## Technologies Used
+# 🛠 Technologies Used
 
 - Python
 - FastAPI
-- PostgreSQL
 - SQLAlchemy
-- Docker
+- SQLite
 - Pydantic
+- Passlib (bcrypt)
+- Python-Jose (JWT)
 - Uvicorn
+- Swagger UI
 
 ---
 
-## Database
-
-This project uses a PostgreSQL database running inside a Docker container.
-
-The database connection is configured using environment variables.
-
-Example:
+# 📂 Project Structure
 
 ```
-DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@127.0.0.1:5432/task_manager
+app/
+│
+├── auth.py
+├── crud.py
+├── database.py
+├── models.py
+├── schemas.py
+├── main.py
+│
+.env
+requirements.txt
+README.md
 ```
 
 ---
 
-## Installation
+# ⚙ Installation
 
 Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/YOUR_USERNAME/task-management-api.git
 ```
 
-Create a virtual environment
+Go inside the project
+
+```bash
+cd task-management-api
+```
+
+Create virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it
+Activate virtual environment
 
 Windows
 
@@ -95,84 +89,74 @@ Install dependencies
 pip install -r requirements.txt
 ```
 
-Create a `.env` file
-
-```
-DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@127.0.0.1:5432/task_manager
-```
-
-Start PostgreSQL Docker container.
-
-Run the application
+Run the project
 
 ```bash
-uvicorn main:app --reload
+uvicorn app.main:app --reload
 ```
 
 ---
 
-## API Documentation
+# 📖 API Documentation
 
-Swagger UI
+After starting the server, visit
 
 ```
 http://127.0.0.1:8000/docs
 ```
 
+Swagger UI provides interactive API testing.
+
 ---
 
-## Available Endpoints
+# 🔐 Authentication
+
+The API uses JWT Authentication.
+
+Workflow:
+
+1. Register
+2. Login
+3. Click **Authorize** in Swagger
+4. Paste the JWT token
+5. Access protected endpoints
+
+---
+
+# 📋 Available Endpoints
 
 | Method | Endpoint | Description |
 |---------|----------|-------------|
-| GET | /tasks | Retrieve all tasks |
-| GET | /tasks/{id} | Retrieve a task |
-| POST | /tasks | Create a task |
-| PUT | /tasks/{id} | Update a task |
-| DELETE | /tasks/{id} | Delete a task |
+| POST | /register | Register new user |
+| POST | /login | Login user |
+| GET | /tasks | Get all user tasks |
+| GET | /tasks/{id} | Get single task |
+| POST | /tasks | Create task |
+| PUT | /tasks/{id} | Update task |
+| DELETE | /tasks/{id} | Delete task |
 
 ---
 
-## Environment Variables
+# 📚 Learning Objectives
 
-```
-DATABASE_URL
-```
+This project demonstrates:
 
----
-
-## What I Learned
-
-During this project I learned:
-
-- FastAPI architecture
-- CRUD operations
+- REST API Development
+- FastAPI
+- Dependency Injection
 - SQLAlchemy ORM
-- PostgreSQL integration
-- Docker containers
-- Database sessions
-- Pydantic validation
-- Environment variables
-- REST API development
-- API testing using Swagger UI
+- JWT Authentication
+- Authorization
+- CRUD Operations
+- Clean Project Structure
+- API Documentation
 
 ---
 
-## Future Improvements
-
-- User Authentication
-- JWT Tokens
-- Search Tasks
-- Pagination
-- Task Categories
-- Deployment on Render/Railway
-
----
-
-## Author
+# 👨‍💻 Author
 
 Muhammad Hamza
 
-Backend AI Engineering Intern
+BS Computer Science Student
 
-FlyRank
+Built as part of the FlyRank Backend AI Engineering Internship.

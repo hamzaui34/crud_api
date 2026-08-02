@@ -1,15 +1,31 @@
-# Python virtual environment
+# Virtual Environment
 .venv/
+venv/
+env/
 
-# Python cache files
+# Python Cache
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
-# Environment variables
+# Environment Variables
 .env
 
-# VS Code settings (optional)
+# VS Code
 .vscode/
 
-# macOS files (optional)
+# PyCharm
+.idea/
+
+# SQLite Database (optional)
+*.db
+
+# macOS
 .DS_Store
+
+# Windows
+Thumbs.db
+
+# Logs
+*.log
